@@ -1,0 +1,829 @@
+---
+import '../styles/global.css';
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Casa di Loki — Interior Design Studio</title>
+  <meta name="description" content="Casa di Loki ist die Kunst des stillen Lebens. Räume, die atmen." />
+  <link rel="icon" type="image/png" href="/brand_logo.png" />
+</head>
+<body>
+
+  <!-- Custom Cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursor-ring"></div>
+
+  <!-- ─── NAVIGATION ─────────────────────────────────────────── -->
+  <nav style="
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 500;
+    padding: 32px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(247,245,242,0.88);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.4s cubic-bezier(0.22,1,0.36,1),
+                padding 0.4s cubic-bezier(0.22,1,0.36,1);
+  " id="nav">
+    <a href="/" style="display: flex; align-items: center; text-decoration: none;" aria-label="Casa di Loki">
+      <img src="/brand_logo.png" alt="Casa di Loki" style="height: 40px; width: auto; opacity: 0.92;" />
+    </a>
+
+    <div style="display: flex; gap: 40px; align-items: center;">
+      {['Studio', 'Projects', 'Process', 'Contact'].map((item) => (
+        <a href={`#${item.toLowerCase()}`} style="
+          font-family: 'Jost', sans-serif;
+          font-size: 11px;
+          font-weight: 500;
+          letter-spacing: 0.25em;
+          text-transform: uppercase;
+          color: var(--ink);
+          text-decoration: none;
+          opacity: 0.6;
+          transition: opacity 0.25s cubic-bezier(0.22,1,0.36,1);
+          padding-bottom: 2px;
+          border-bottom: 1px solid transparent;
+        "
+        onmouseover="this.style.opacity='1'; this.style.borderBottomColor='var(--ink)';"
+        onmouseout="this.style.opacity='0.6'; this.style.borderBottomColor='transparent';"
+        >{item}</a>
+      ))}
+    </div>
+  </nav>
+
+  <!-- ─── HERO ───────────────────────────────────────────────── -->
+  <section style="
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--off-white);
+    padding-top: 96px;
+  ">
+    <!-- Left: Text -->
+    <div style="
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 80px 48px 80px 48px;
+    ">
+      <p class="anim-fade-up delay-1" style="
+        font-family: 'Jost', sans-serif;
+        font-size: 10px;
+        font-weight: 500;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: var(--warm-grey);
+        margin-bottom: 40px;
+      ">Interior Design Studio</p>
+
+      <h1 class="anim-fade-up delay-2" style="
+        font-family: 'Cormorant Garamond', serif;
+        font-size: clamp(52px, 6.5vw, 96px);
+        font-weight: 300;
+        line-height: 1.06;
+        letter-spacing: 0.08em;
+        color: var(--ink);
+        margin-bottom: 40px;
+      ">
+        A<br />
+        Considered<br />
+        Home.
+      </h1>
+
+      <p class="anim-fade-up delay-3" style="
+        font-family: 'Jost', sans-serif;
+        font-size: 15px;
+        font-weight: 300;
+        line-height: 1.8;
+        color: var(--ink);
+        opacity: 0.65;
+        max-width: 360px;
+        margin-bottom: 56px;
+      ">
+        Räume, die atmen. Interiors geformt durch Zurückhaltung,
+        Wärme und ein Gespür für das Schöne und das Funktionale.
+      </p>
+
+      <div class="anim-fade-up delay-4" style="display: flex; align-items: center; gap: 32px;">
+        <a href="#projects" style="
+          display: inline-block;
+          font-family: 'Jost', sans-serif;
+          font-size: 10px;
+          font-weight: 500;
+          letter-spacing: 0.28em;
+          text-transform: uppercase;
+          color: var(--white);
+          background: var(--ink);
+          padding: 16px 32px;
+          text-decoration: none;
+          transition: opacity 0.25s cubic-bezier(0.22,1,0.36,1),
+                      transform 0.25s cubic-bezier(0.22,1,0.36,1);
+        "
+        onmouseover="this.style.opacity='0.8'; this.style.transform='translateY(-1px)';"
+        onmouseout="this.style.opacity='1'; this.style.transform='translateY(0)';"
+        >Discover Collection</a>
+
+        <a href="#studio" style="
+          font-family: 'Jost', sans-serif;
+          font-size: 10px;
+          font-weight: 500;
+          letter-spacing: 0.28em;
+          text-transform: uppercase;
+          color: var(--ink);
+          text-decoration: none;
+          border-bottom: 1px solid var(--warm-grey);
+          padding-bottom: 2px;
+          opacity: 0.7;
+          transition: opacity 0.25s cubic-bezier(0.22,1,0.36,1);
+        "
+        onmouseover="this.style.opacity='1';"
+        onmouseout="this.style.opacity='0.7';"
+        >Our Studio →</a>
+      </div>
+
+      <div class="anim-fade-in delay-6" style="
+        margin-top: 80px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      ">
+        <div style="width: 40px; height: 1px; background: var(--warm-grey);"></div>
+        <span style="
+          font-family: 'Jost', sans-serif;
+          font-size: 9px;
+          font-weight: 500;
+          letter-spacing: 0.28em;
+          text-transform: uppercase;
+          color: var(--warm-grey);
+        ">Scroll</span>
+      </div>
+    </div>
+
+    <!-- Right: Hero Image -->
+    <div class="anim-fade-in delay-3" style="
+      position: relative;
+      overflow: hidden;
+      background: var(--linen);
+    ">
+      <img
+        src="https://placehold.co/900x1080/EDE9E3/C8B89A?text=."
+        alt="Interior space"
+        style="
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+        "
+      />
+      <div style="
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(160deg, rgba(200,184,154,0.12) 0%, rgba(237,233,227,0.28) 100%);
+        pointer-events: none;
+      "></div>
+      <div style="
+        position: absolute;
+        bottom: 40px;
+        left: 40px;
+      ">
+        <p style="
+          font-family: 'Jost', sans-serif;
+          font-size: 9px;
+          font-weight: 500;
+          letter-spacing: 0.28em;
+          text-transform: uppercase;
+          color: var(--ink);
+          opacity: 0.5;
+          margin-bottom: 8px;
+        ">Residential — Oslo</p>
+        <p style="
+          font-family: 'Cormorant Garamond', serif;
+          font-size: 22px;
+          font-weight: 300;
+          letter-spacing: 0.08em;
+          color: var(--ink);
+        ">The Linden House</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── BRAND PILLARS ─────────────────────────────────────── -->
+  <section id="studio" style="
+    padding: 120px 48px;
+    background: var(--off-white);
+  ">
+    <div style="max-width: 1200px; margin: 0 auto;">
+      <div class="reveal" style="
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        margin-bottom: 80px;
+      ">
+        <span style="
+          font-family: 'Jost', sans-serif;
+          font-size: 9px;
+          font-weight: 500;
+          letter-spacing: 0.30em;
+          text-transform: uppercase;
+          color: var(--warm-grey);
+        ">01 — Brand Essence</span>
+        <div style="flex: 1; height: 1px; background: var(--linen);"></div>
+      </div>
+
+      <div style="
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+        margin-bottom: 80px;
+      ">
+        <div class="reveal reveal-delay-1">
+          <p style="
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(22px, 2.6vw, 36px);
+            font-weight: 300;
+            line-height: 1.55;
+            letter-spacing: 0.04em;
+            color: var(--ink);
+            background: var(--linen);
+            padding: 48px 40px;
+          ">
+            Casa di Loki ist die Kunst des stillen Lebens. Räume, die atmen. Interiors, geformt durch Zurückhaltung, Wärme und ein Gespür für das Schöne und das Funktionale zu gleichen Teilen.
+          </p>
+        </div>
+
+        <div class="reveal reveal-delay-2" style="
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          padding: 40px 0;
+        ">
+          <p style="
+            font-family: 'Jost', sans-serif;
+            font-size: 9px;
+            font-weight: 500;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: var(--warm-grey);
+            margin-bottom: 24px;
+          ">Our Promise</p>
+          <p style="
+            font-family: 'Jost', sans-serif;
+            font-size: 16px;
+            font-weight: 300;
+            line-height: 1.8;
+            color: var(--ink);
+            opacity: 0.72;
+          ">
+            We design homes that feel like they have always been exactly this way. Not decorated — considered. Every object in its right place, every material chosen with patience.
+          </p>
+        </div>
+      </div>
+
+      <!-- Three pillars -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2px;">
+        {[
+          { num: '01', label: 'Stillness', desc: 'Design that does not shout. Spaces that invite you to slow down.' },
+          { num: '02', label: 'Craft', desc: 'Every material, proportion, and finish chosen with deliberate care.' },
+          { num: '03', label: 'Warmth', desc: 'Minimalism that remains human — never cold, never indifferent.' },
+        ].map((pillar, i) => (
+          <div class={`reveal reveal-delay-${i+1}`} style="
+            background: var(--linen);
+            padding: 48px 40px;
+          ">
+            <span style="
+              font-family: 'Cormorant Garamond', serif;
+              font-size: 72px;
+              font-weight: 300;
+              line-height: 1;
+              color: var(--sand);
+              opacity: 0.45;
+              display: block;
+              margin-bottom: 28px;
+            ">{pillar.num}</span>
+            <h3 style="
+              font-family: 'Jost', sans-serif;
+              font-size: 9px;
+              font-weight: 500;
+              letter-spacing: 0.28em;
+              text-transform: uppercase;
+              color: var(--ink);
+              margin-bottom: 16px;
+            ">{pillar.label}</h3>
+            <p style="
+              font-family: 'Jost', sans-serif;
+              font-size: 14px;
+              font-weight: 300;
+              line-height: 1.8;
+              color: var(--ink);
+              opacity: 0.62;
+            ">{pillar.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SELECTED PROJECTS ─────────────────────────────────── -->
+  <section id="projects" style="padding: 120px 48px; background: var(--linen);">
+    <div style="max-width: 1200px; margin: 0 auto;">
+      <div class="reveal" style="
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 72px;
+      ">
+        <div style="display: flex; align-items: center; gap: 24px;">
+          <span style="
+            font-family: 'Jost', sans-serif;
+            font-size: 9px;
+            font-weight: 500;
+            letter-spacing: 0.30em;
+            text-transform: uppercase;
+            color: var(--warm-grey);
+          ">02 — Selected Works</span>
+          <div style="width: 48px; height: 1px; background: var(--warm-grey); opacity: 0.4;"></div>
+        </div>
+        <a href="#" style="
+          font-family: 'Jost', sans-serif;
+          font-size: 10px;
+          font-weight: 500;
+          letter-spacing: 0.25em;
+          text-transform: uppercase;
+          color: var(--ink);
+          text-decoration: none;
+          border-bottom: 1px solid var(--warm-grey);
+          padding-bottom: 2px;
+          opacity: 0.6;
+          transition: opacity 0.25s cubic-bezier(0.22,1,0.36,1);
+        "
+        onmouseover="this.style.opacity='1';"
+        onmouseout="this.style.opacity='0.6';"
+        >View All Projects →</a>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 2px;">
+        <!-- Project 1 -->
+        <div class="reveal" style="background: var(--off-white); overflow: hidden;">
+          <div style="overflow: hidden; position: relative;">
+            <img
+              src="https://placehold.co/860x645/EDE9E3/C8B89A?text=."
+              alt="The Linden House"
+              style="
+                width: 100%;
+                display: block;
+                transition: transform 0.9s cubic-bezier(0.22,1,0.36,1);
+              "
+              onmouseover="this.style.transform='scale(1.04)';"
+              onmouseout="this.style.transform='scale(1)';"
+            />
+            <div style="
+              position: absolute;
+              inset: 0;
+              background: linear-gradient(to top, rgba(26,24,22,0.24) 0%, transparent 55%);
+              pointer-events: none;
+            "></div>
+          </div>
+          <div style="padding: 32px 32px 40px;">
+            <p style="
+              font-family: 'Jost', sans-serif;
+              font-size: 9px;
+              font-weight: 500;
+              letter-spacing: 0.28em;
+              text-transform: uppercase;
+              color: var(--warm-grey);
+              margin-bottom: 12px;
+            ">Residential — Oslo</p>
+            <h3 style="
+              font-family: 'Cormorant Garamond', serif;
+              font-size: 34px;
+              font-weight: 300;
+              letter-spacing: 0.06em;
+              color: var(--ink);
+              margin-bottom: 16px;
+            ">The Linden House</h3>
+            <p style="
+              font-family: 'Jost', sans-serif;
+              font-size: 14px;
+              font-weight: 300;
+              line-height: 1.75;
+              color: var(--ink);
+              opacity: 0.58;
+              max-width: 380px;
+            ">A private residence designed around light, linen, and the quiet pleasure of well-made things.</p>
+          </div>
+        </div>
+
+        <!-- Right column -->
+        <div style="display: flex; flex-direction: column; gap: 2px;">
+          <div class="reveal reveal-delay-1" style="background: var(--off-white); overflow: hidden;">
+            <div style="overflow: hidden; position: relative;">
+              <img
+                src="https://placehold.co/580x436/E8E3DC/B0AAA0?text=."
+                alt="Studio Kvist"
+                style="
+                  width: 100%;
+                  display: block;
+                  transition: transform 0.9s cubic-bezier(0.22,1,0.36,1);
+                "
+                onmouseover="this.style.transform='scale(1.04)';"
+                onmouseout="this.style.transform='scale(1)';"
+              />
+              <div style="
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(to top, rgba(26,24,22,0.2) 0%, transparent 55%);
+                pointer-events: none;
+              "></div>
+            </div>
+            <div style="padding: 24px 28px 32px;">
+              <p style="
+                font-family: 'Jost', sans-serif;
+                font-size: 9px;
+                font-weight: 500;
+                letter-spacing: 0.28em;
+                text-transform: uppercase;
+                color: var(--warm-grey);
+                margin-bottom: 8px;
+              ">Commercial — Copenhagen</p>
+              <h3 style="
+                font-family: 'Cormorant Garamond', serif;
+                font-size: 28px;
+                font-weight: 300;
+                letter-spacing: 0.06em;
+                color: var(--ink);
+              ">Studio Kvist</h3>
+            </div>
+          </div>
+
+          <div class="reveal reveal-delay-2" style="background: var(--ink); padding: 40px 32px; flex: 1;">
+            <p style="
+              font-family: 'Jost', sans-serif;
+              font-size: 9px;
+              font-weight: 500;
+              letter-spacing: 0.28em;
+              text-transform: uppercase;
+              color: var(--warm-grey);
+              margin-bottom: 24px;
+            ">Residential — Munich</p>
+            <h3 style="
+              font-family: 'Cormorant Garamond', serif;
+              font-size: 28px;
+              font-weight: 300;
+              letter-spacing: 0.06em;
+              color: var(--white);
+              margin-bottom: 20px;
+            ">Apartment Haus</h3>
+            <p style="
+              font-family: 'Jost', sans-serif;
+              font-size: 13px;
+              font-weight: 300;
+              line-height: 1.8;
+              color: var(--white);
+              opacity: 0.45;
+            ">Light, material, space — in balance.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── PROCESS ───────────────────────────────────────────── -->
+  <section id="process" style="padding: 120px 48px; background: var(--off-white);">
+    <div style="max-width: 1200px; margin: 0 auto;">
+      <div class="reveal" style="
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        margin-bottom: 80px;
+      ">
+        <span style="
+          font-family: 'Jost', sans-serif;
+          font-size: 9px;
+          font-weight: 500;
+          letter-spacing: 0.30em;
+          text-transform: uppercase;
+          color: var(--warm-grey);
+        ">03 — Our Process</span>
+        <div style="flex: 1; height: 1px; background: var(--linen);"></div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 2px;">
+        {[
+          { step: '01', title: 'Discovery', desc: 'We begin by listening. Understanding how you live, what you value, and how a space should make you feel.' },
+          { step: '02', title: 'Concept', desc: 'A spatial concept is developed — material direction, atmosphere, and proportion studied in depth.' },
+          { step: '03', title: 'Design', desc: 'Every surface, fitting, and object is chosen with deliberate patience. Nothing arbitrary.' },
+          { step: '04', title: 'Realisation', desc: 'We oversee each stage of execution, ensuring the final space matches the considered vision.' },
+        ].map((item, i) => (
+          <div class={`reveal reveal-delay-${i+1}`} style="
+            padding: 48px 32px;
+            border-top: 1px solid var(--linen);
+          ">
+            <span style="
+              font-family: 'Cormorant Garamond', serif;
+              font-size: 52px;
+              font-weight: 300;
+              color: var(--sand);
+              opacity: 0.45;
+              display: block;
+              margin-bottom: 32px;
+              line-height: 1;
+            ">{item.step}</span>
+            <h4 style="
+              font-family: 'Jost', sans-serif;
+              font-size: 9px;
+              font-weight: 500;
+              letter-spacing: 0.28em;
+              text-transform: uppercase;
+              color: var(--ink);
+              margin-bottom: 20px;
+            ">{item.title}</h4>
+            <p style="
+              font-family: 'Jost', sans-serif;
+              font-size: 14px;
+              font-weight: 300;
+              line-height: 1.8;
+              color: var(--ink);
+              opacity: 0.58;
+            ">{item.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── QUOTE ─────────────────────────────────────────────── -->
+  <section style="padding: 120px 48px; background: var(--ink); text-align: center;">
+    <div class="reveal" style="max-width: 800px; margin: 0 auto;">
+      <p style="
+        font-family: 'Cormorant Garamond', serif;
+        font-size: clamp(28px, 3.5vw, 52px);
+        font-weight: 300;
+        font-style: italic;
+        line-height: 1.45;
+        letter-spacing: 0.05em;
+        color: var(--white);
+        opacity: 0.88;
+        margin-bottom: 40px;
+      ">
+        "A home that has always felt like this."
+      </p>
+      <div style="width: 40px; height: 1px; background: var(--sand); margin: 0 auto; opacity: 0.55;"></div>
+    </div>
+  </section>
+
+  <!-- ─── CONTACT ───────────────────────────────────────────── -->
+  <section id="contact" style="padding: 120px 48px; background: var(--linen);">
+    <div style="
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    ">
+      <div class="reveal">
+        <p style="
+          font-family: 'Jost', sans-serif;
+          font-size: 9px;
+          font-weight: 500;
+          letter-spacing: 0.30em;
+          text-transform: uppercase;
+          color: var(--warm-grey);
+          margin-bottom: 32px;
+        ">04 — Begin a Project</p>
+        <h2 style="
+          font-family: 'Cormorant Garamond', serif;
+          font-size: clamp(36px, 4vw, 60px);
+          font-weight: 300;
+          line-height: 1.15;
+          letter-spacing: 0.06em;
+          color: var(--ink);
+          margin-bottom: 32px;
+        ">Considered.<br />Not Decorated.</h2>
+        <p style="
+          font-family: 'Jost', sans-serif;
+          font-size: 15px;
+          font-weight: 300;
+          line-height: 1.8;
+          color: var(--ink);
+          opacity: 0.62;
+          max-width: 360px;
+        ">We take on a limited number of projects each year. If you're interested in working together, we'd love to hear about your space.</p>
+      </div>
+
+      <div class="reveal reveal-delay-2">
+        <form style="display: flex; flex-direction: column; gap: 32px;">
+          {[
+            { id: 'name', label: 'Full Name', type: 'text', placeholder: 'Your name' },
+            { id: 'email', label: 'Email Address', type: 'email', placeholder: 'your@email.com' },
+          ].map((field) => (
+            <div>
+              <label for={field.id} style="
+                display: block;
+                font-family: 'Jost', sans-serif;
+                font-size: 9px;
+                font-weight: 500;
+                letter-spacing: 0.28em;
+                text-transform: uppercase;
+                color: var(--warm-grey);
+                margin-bottom: 12px;
+              ">{field.label}</label>
+              <input
+                id={field.id}
+                type={field.type}
+                placeholder={field.placeholder}
+                style="
+                  width: 100%;
+                  background: transparent;
+                  border: none;
+                  border-bottom: 1px solid var(--warm-grey);
+                  padding: 8px 0 14px;
+                  font-family: 'Jost', sans-serif;
+                  font-size: 15px;
+                  font-weight: 300;
+                  color: var(--ink);
+                  outline: none;
+                "
+              />
+            </div>
+          ))}
+          <div>
+            <label for="project" style="
+              display: block;
+              font-family: 'Jost', sans-serif;
+              font-size: 9px;
+              font-weight: 500;
+              letter-spacing: 0.28em;
+              text-transform: uppercase;
+              color: var(--warm-grey);
+              margin-bottom: 12px;
+            ">Your Project</label>
+            <textarea
+              id="project"
+              placeholder="Tell us about your space..."
+              rows="4"
+              style="
+                width: 100%;
+                background: transparent;
+                border: none;
+                border-bottom: 1px solid var(--warm-grey);
+                padding: 8px 0 14px;
+                font-family: 'Jost', sans-serif;
+                font-size: 15px;
+                font-weight: 300;
+                color: var(--ink);
+                outline: none;
+                resize: none;
+                line-height: 1.75;
+              "
+            ></textarea>
+          </div>
+          <button type="submit" style="
+            align-self: flex-start;
+            font-family: 'Jost', sans-serif;
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: var(--white);
+            background: var(--ink);
+            border: none;
+            padding: 16px 40px;
+            transition: opacity 0.25s cubic-bezier(0.22,1,0.36,1),
+                        transform 0.25s cubic-bezier(0.22,1,0.36,1);
+          "
+          onmouseover="this.style.opacity='0.75'; this.style.transform='translateY(-1px)';"
+          onmouseout="this.style.opacity='1'; this.style.transform='translateY(0)';"
+          >Send Enquiry</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ────────────────────────────────────────────── -->
+  <footer style="
+    padding: 40px 48px;
+    background: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  ">
+    <img src="/brand_logo.png" alt="Casa di Loki" style="height: 28px; width: auto; filter: invert(1); opacity: 0.65;" />
+    <p style="
+      font-family: 'Jost', sans-serif;
+      font-size: 9px;
+      font-weight: 300;
+      letter-spacing: 0.20em;
+      text-transform: uppercase;
+      color: var(--white);
+      opacity: 0.28;
+    ">© 2025 Casa di Loki — Interior Design Studio</p>
+    <div style="display: flex; gap: 32px;">
+      {['Instagram', 'Pinterest'].map((s) => (
+        <a href="#" style="
+          font-family: 'Jost', sans-serif;
+          font-size: 9px;
+          font-weight: 500;
+          letter-spacing: 0.22em;
+          text-transform: uppercase;
+          color: var(--white);
+          opacity: 0.35;
+          text-decoration: none;
+          transition: opacity 0.25s cubic-bezier(0.22,1,0.36,1);
+        "
+        onmouseover="this.style.opacity='0.7';"
+        onmouseout="this.style.opacity='0.35';"
+        >{s}</a>
+      ))}
+    </div>
+  </footer>
+
+</body>
+
+<script>
+  // ── Custom Cursor ──
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+  let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+
+  document.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    if (cursor) {
+      cursor.style.left = mouseX + 'px';
+      cursor.style.top = mouseY + 'px';
+    }
+  });
+
+  function animateRing() {
+    ringX += (mouseX - ringX) * 0.12;
+    ringY += (mouseY - ringY) * 0.12;
+    if (ring) {
+      ring.style.left = ringX + 'px';
+      ring.style.top = ringY + 'px';
+    }
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  document.querySelectorAll('a, button').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      if (!ring) return;
+      ring.style.width = '52px';
+      ring.style.height = '52px';
+      ring.style.opacity = '0.18';
+    });
+    el.addEventListener('mouseleave', () => {
+      if (!ring) return;
+      ring.style.width = '32px';
+      ring.style.height = '32px';
+      ring.style.opacity = '0.4';
+    });
+  });
+
+  // ── Nav shrink on scroll ──
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    if (!nav) return;
+    if (window.scrollY > 48) {
+      nav.style.borderBottomColor = 'rgba(176,170,160,0.22)';
+      nav.style.padding = '20px 48px';
+    } else {
+      nav.style.borderBottomColor = 'transparent';
+      nav.style.padding = '32px 48px';
+    }
+  }, { passive: true });
+
+  // ── Scroll reveal ──
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -32px 0px' });
+
+  revealEls.forEach(el => observer.observe(el));
+
+  // ── Form input focus styles ──
+  document.querySelectorAll('input, textarea').forEach(el => {
+    el.addEventListener('focus', () => {
+      (el as HTMLElement).style.borderBottomColor = 'var(--ink)';
+    });
+    el.addEventListener('blur', () => {
+      (el as HTMLElement).style.borderBottomColor = 'var(--warm-grey)';
+    });
+  });
+</script>
+
+</html>
